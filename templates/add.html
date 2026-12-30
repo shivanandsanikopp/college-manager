@@ -1,0 +1,27 @@
+{% extends "index.html" %}
+{% block page %}
+<div class="glass p-4 mx-auto rise" style="max-width:40rem">
+  <h1 class="h3">{% block heading %}Add student{% endblock %}</h1>
+  <form method="post" class="row g-3">
+    {{ csrf_field() }}
+    {% for field, label, type in [('usn','USN','text'), ('name','Name','text'),
+                                  ('email','Email','email'), ('phone','Phone','tel')] %}
+    <label class="col-md-6">{{ label }}
+      <input class="form-control" type="{{ type }}" name="{{ field }}" value="{{ s[field] or '' }}"
+             {{ 'required' if field in ('usn', 'name') }}></label>
+    {% endfor %}
+    <label class="col-md-6">Department
+      <select class="form-select" name="department" required>
+        {% for d in departments %}<option {{ 'selected' if d == s['department'] }}>{{ d }}</option>{% endfor %}
+      </select></label>
+    <label class="col-md-6">Semester
+      <select class="form-select" name="semester" required>
+        {% for n in semesters %}<option {{ 'selected' if n|string == s['semester']|string }}>{{ n }}</option>{% endfor %}
+      </select></label>
+    <div class="col-12">
+      <button class="btn btn-primary">Save student</button>
+      <a class="btn btn-outline-light" href="{{ url_for('students') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

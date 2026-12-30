@@ -1,0 +1,55 @@
+{% extends "index.html" %}
+{% block page %}
+<h1 class="h3 mb-3">Analytics dashboard</h1>
+<div class="row g-3">
+  {% for label, value in [('Total students', total),
+                          ('Departments with students', dept_counts|select|list|length),
+                          ('Semesters with students', sem_counts|select|list|length)] %}
+  <div class="col-md-4 rise" style="--i:{{ loop.index }}">
+    <div class="glass lift p-4"><div>{{ label }}</div>
+      <div class="display-5 fw-bold" data-count="{{ value }}">{{ value }}</div></div>
+  </div>
+  {% endfor %}
+  <div class="col-lg-5 rise"><div class="glass p-3 h-100">
+    <h2 class="h5">Department distribution</h2><canvas id="deptChart"></canvas></div></div>
+  <div class="col-lg-7 rise"><div class="glass p-3 h-100">
+    <h2 class="h5">Students per semester</h2><canvas id="semChart"></canvas></div></div>
+  <div class="col-12"><div class="glass p-3">
+    <h2 class="h5">Semester statistics</h2>
+    <table class="table table-sm">
+      <tr><th>Semester</th><th>Students</th><th>Share</th></tr>
+      {% for n in semesters %}
+      {% set c = sem_counts[loop.index0] %}
+      <tr><td>{{ n }}</td><td>{{ c }}</td><td>{{ (100 * c / total)|round(1) if total else 0 }}%</td></tr>
+      {% endfor %}
+    </table>
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+Chart.defaults.color = '#dbe6ff';
+new Chart(document.getElementById('deptChart'), {
+  type: 'doughnut',
+  data: {labels: {{ departments|tojson }}, datasets: [{data: {{ dept_counts|tojson }},
+    backgroundColor: ['#4f7cff','#22c1c3','#f6c453','#ef6f6c','#9b7bff','#5ccf7f','#ff9f5a']}]},
+  options: {animation: {duration: 1400, animateRotate: true}}
+});
+new Chart(document.getElementById('semChart'), {
+  type: 'bar',
+  data: {labels: {{ semesters|tojson }}, datasets: [{label: 'Students',
+    data: {{ sem_counts|tojson }}, backgroundColor: '#4f7cff', borderRadius: 6}]},
+  options: {animation: {duration: 1400},
+            scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}
+});
+document.querySelectorAll('[data-count]').forEach(el => {
+  const end = +el.dataset.count, start = performance.now();
+  requestAnimationFrame(function step(now) {
+    const t = Math.max(0, Math.min((now - start) / 900, 1));
+    el.textContent = Math.round(end * t);
+    if (t < 1) requestAnimationFrame(step);
+  });
+});
+</script>
+{% endblock %}

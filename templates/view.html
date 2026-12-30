@@ -1,0 +1,15 @@
+{% extends "index.html" %}
+{% block page %}
+<div class="glass lift p-4 mx-auto rise" style="max-width:32rem">
+  <h1 class="h3">{{ s.name }}</h1>
+  <dl class="row">
+    {% for label, value in [('USN', s.usn), ('Department', s.department),
+                            ('Semester', s.semester), ('Email', s.email), ('Phone', s.phone)] %}
+    <dt class="col-4">{{ label }}</dt><dd class="col-8">{{ value or 'Not provided' }}</dd>
+    {% endfor %}
+  </dl>
+  <a class="btn btn-outline-light" href="{{ url_for('students') }}">Back</a>
+  {% if session.role == 'admin' %}
+  <a class="btn btn-warning" href="{{ url_for('update', sid=s.id) }}">Update</a>{% endif %}
+</div>
+{% endblock %}

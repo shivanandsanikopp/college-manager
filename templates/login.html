@@ -1,0 +1,14 @@
+{% extends "index.html" %}
+{% block page %}
+<div class="glass p-4 mx-auto rise" style="max-width:24rem">
+  <h1 class="h3 mb-3">Log in</h1>
+  <form method="post">
+    {{ csrf_field() }}
+    <label class="form-label w-100">Username
+      <input class="form-control" name="username" required autofocus></label>
+    <label class="form-label w-100">Password
+      <input class="form-control" type="password" name="password" required></label>
+    <button class="btn btn-primary w-100 mt-2">Log in</button>
+  </form>
+</div>
+{% endblock %}

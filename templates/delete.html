@@ -1,0 +1,12 @@
+{% extends "index.html" %}
+{% block page %}
+<div class="glass p-4 mx-auto text-center rise border-danger" style="max-width:28rem">
+  <h1 class="h3">Delete this student?</h1>
+  <p><strong>{{ s.name }}</strong> ({{ s.usn }}) will be permanently removed.</p>
+  <form method="post">
+    {{ csrf_field() }}
+    <button class="btn btn-danger">Delete student</button>
+    <a class="btn btn-outline-light" href="{{ url_for('students') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

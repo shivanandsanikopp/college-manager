@@ -1,0 +1,18 @@
+{% extends "index.html" %}
+{% block page %}
+<div class="col-lg-7 py-5 rise">
+  <h1 class="display-4 fw-bold">Student records, organised in one place</h1>
+  <p class="lead">Manage admissions data, search by name or USN and track strength across departments.</p>
+  <a class="btn btn-primary btn-lg"
+     href="{{ url_for('dashboard') if session.role else url_for('login') }}">Open dashboard</a>
+</div>
+<div class="row g-3">
+  {% for title, text in [('Records', 'Add, view, update and delete students.'),
+                         ('Search', 'Filter by department and semester.'),
+                         ('Analytics', 'See totals and distribution charts.')] %}
+  <div class="col-md-4 rise" style="--i:{{ loop.index }}">
+    <div class="glass lift p-4 h-100"><h2 class="h5">{{ title }}</h2><p class="mb-0">{{ text }}</p></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
